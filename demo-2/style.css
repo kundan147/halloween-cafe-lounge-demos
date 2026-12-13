@@ -299,3 +299,19 @@ mark{background:rgba(255,169,31,.3);color:#fff;border-radius:3px;padding:0 2px}
 .logo small{margin-top:3px;font:600 8.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#ffe7b0}
 @media (min-width:900px){.logo b{font-size:26px}}
 .h-neon{color:#ffd77a}
+
+/* collapsible menu categories */
+.m-cat>h3{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.m-cat>h3 .n{white-space:nowrap}
+.m-cat>h3 .chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2,rgba(255,255,255,.15));position:relative;align-self:center;transition:background .3s}
+.m-cat>h3 .chev::before{content:"";position:absolute;left:50%;top:44%;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.m-cat.open>h3 .chev::before{top:58%;transform:translate(-50%,-50%) rotate(-135deg)}
+.m-cat:not(.open) .m-body{display:none}
+.m-cat>h3 .cn{min-width:0}
+.m-cat{margin-bottom:14px;padding:20px 20px 20px}
+.m-cat.open{padding-bottom:18px}
+.m-cat>h3{align-items:center;margin-bottom:0;font-size:clamp(28px,7vw,40px)}
+.m-cat.open>h3{margin-bottom:8px}
+.m-cat>h3 .chev{color:var(--fire)}
+.m-cat>h3:hover .chev{background:rgba(255,169,31,.12)}
+@media (min-width:760px){.m-cat{padding:24px 32px}}

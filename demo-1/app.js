@@ -19,6 +19,7 @@
 
   /* ---------- menu render ---------- */
   const state = { q: "", diet: "all", cat: -1 };
+  const openCats = new Set();
   const cats = $("#cats");
   cats.innerHTML = `<button class="on" data-c="-1">Everything</button>` +
     MENU.map((c, i) => `<button data-c="${i}">${esc(c.cat)}</button>`).join("");
@@ -49,12 +50,23 @@
       });
       if (!catN) return;
       shown += catN;
-      html += `<div class="m-cat" id="cat-${ci}"><h3><span class="ix">${String(ci + 1).padStart(2, "0")}</span>${esc(c.cat)}<span class="n">${catN} item${catN === 1 ? "" : "s"}</span></h3>${catHtml}</div>`;
+      const isOpen = !!q || state.cat !== -1 || openCats.has(ci);
+      html += `<div class="m-cat${isOpen ? " open" : ""}" id="cat-${ci}" data-ci="${ci}"><h3 role="button" tabindex="0" aria-expanded="${isOpen}"><span class="ix">${String(ci + 1).padStart(2, "0")}</span><span class="cn">${esc(c.cat)}</span><span class="n">${catN} item${catN === 1 ? "" : "s"}</span><span class="chev" aria-hidden="true"></span></h3><div class="m-body">${catHtml}</div></div>`;
     });
     $("#menuBody").innerHTML = html;
     $("#empty").hidden = shown > 0;
   }
   render();
+
+  // tap a category heading to open / close it
+  const toggleCat = h => {
+    const box = h.closest(".m-cat"), ci = +box.dataset.ci, open = !box.classList.contains("open");
+    box.classList.toggle("open", open); h.setAttribute("aria-expanded", open);
+    open ? openCats.add(ci) : openCats.delete(ci);
+    if (open) { const r = h.getBoundingClientRect(); if (r.top < 140) scrollBy({ top: r.top - 150, behavior: "smooth" }); }
+  };
+  $("#menuBody").addEventListener("click", e => { const h = e.target.closest(".m-cat>h3"); if (h) toggleCat(h); });
+  $("#menuBody").addEventListener("keydown", e => { const h = e.target.closest(".m-cat>h3"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleCat(h); } });
 
   let t;
   $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; render(); }, 120); });

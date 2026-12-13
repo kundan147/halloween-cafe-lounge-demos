@@ -251,3 +251,18 @@ mark{background:rgba(232,160,76,.28);color:#fff;border-radius:2px;padding:0 2px}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .hero-stats b,.m-item .pr,.spec p,.phone,.rating-card .big,.spec .no,.m-cat>h3 .ix{font-variant-numeric:lining-nums}
+
+/* collapsible menu categories */
+.m-cat>h3{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.m-cat>h3 .n{white-space:nowrap}
+.m-cat>h3 .chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2,rgba(255,255,255,.15));position:relative;align-self:center;transition:background .3s}
+.m-cat>h3 .chev::before{content:"";position:absolute;left:50%;top:44%;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.m-cat.open>h3 .chev::before{top:58%;transform:translate(-50%,-50%) rotate(-135deg)}
+.m-cat:not(.open) .m-body{display:none}
+.m-cat>h3 .cn{min-width:0}
+.m-cat{margin-bottom:18px}
+.m-cat.open{margin-bottom:44px}
+.m-cat>h3{align-items:center}
+.m-cat>h3 .chev{color:var(--gold)}
+.m-cat>h3:hover .chev{background:rgba(232,160,76,.12)}
+.m-cat>h3{font-size:clamp(24px,6.4vw,38px);padding:14px 0 12px;gap:12px}
